@@ -1,0 +1,7 @@
+import { z } from 'zod'
+
+export const healthSchema = z.object({
+     status: z.string(),
+     upTimeProcess: z.number(),
+     time: z.string(),
+})
