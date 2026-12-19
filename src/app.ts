@@ -8,7 +8,6 @@ import { errorHandler } from './middleware/errorHandler';
 import { notFoundHandler } from './middleware/notFoundHandler';
 import { rateLimit } from './middleware/rateLimit';
 import { router as healthRouter } from './routes/health.routes'
-import { router as tasksRouter } from './routes/tasks.routes'
 import { openapiSpec } from './docs/swagger';
 
 
@@ -36,8 +35,6 @@ app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openapiSpec));
 app.get('/api/openapi.json', (_req, res) => { res.json(openapiSpec); });
 
 app.use(rateLimit(config.rateLimit))
-
-app.use('/api/tasks', tasksRouter);
 
 app.use(notFoundHandler);
 
