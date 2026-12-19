@@ -42,7 +42,7 @@ const remove = async (id: number) => {
         users = users.filter(item => item.id !== id)
 };
 
-const getAll = async (body: unknown) => {
+const getAll = async () => {
     return users
 } // TO DO cursor
 
