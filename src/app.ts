@@ -9,6 +9,7 @@ import { notFoundHandler } from './middleware/notFoundHandler';
 import { rateLimit } from './middleware/rateLimit';
 import { router as healthRouter } from './routes/health.routes'
 import { openapiSpec } from './docs/swagger';
+import { router as v1Router } from './routes/v1.routes'
 
 
 const app = express();
@@ -35,6 +36,8 @@ app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openapiSpec));
 app.get('/api/openapi.json', (_req, res) => { res.json(openapiSpec); });
 
 app.use(rateLimit(config.rateLimit))
+
+app.use('/api/v1', v1Router)
 
 app.use(notFoundHandler);
 
