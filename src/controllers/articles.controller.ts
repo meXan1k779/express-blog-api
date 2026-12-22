@@ -1,7 +1,7 @@
 import { NotFoundError } from "../errors/NotFoundError";
 import { UnprocessableError } from "../errors/UnprocessableError";
 import { asyncHandler } from "../middleware/asyncHandler";
-import { CreateArticleDto, UpdateArticleDto } from "../schemas/article.schema";
+import { CreateArticleDto, filterSchema, UpdateArticleDto } from "../schemas/article.schema";
 import { idParamsSchema } from "../schemas/user.schema";
 import service from '../services/article.service';
 import userService from '../services/user.service';
@@ -14,7 +14,8 @@ const getOne = asyncHandler(async (req: Request, res) => {
 });
 
 const getAll = asyncHandler(async (req: Request, res) => {
-  const articles = await service.getAll()
+  const filters = filterSchema.parse(req.query)
+  const articles = await service.getAll(filters)
   res.json(articles)
 })
 

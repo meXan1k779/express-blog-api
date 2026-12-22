@@ -1,5 +1,5 @@
 import { NotFoundError } from "../errors/NotFoundError";
-import { Article, CreateArticleDto, UpdateArticleDto } from "../schemas/article.schema";
+import { Article, CreateArticleDto, FiltersArticleDto, UpdateArticleDto } from "../schemas/article.schema";
 
 let articles: Article[] = [];
 let nextId = 1;
@@ -23,8 +23,16 @@ const remove = async (id: number) => {
   articles = articles.filter(item => item.id !== id)
 };
 
-const getAll = async () => {
-  return articles
+const getAll = async (filters: FiltersArticleDto) => {
+  const search = filters.search?.toLowerCase()
+  const status = filters.status
+  const author = filters.author
+
+
+  const filtered = search ? articles.filter(item => item.title.toLowerCase().includes(search)) : articles
+  const filteredByStatus = status ? filtered.filter(item => item.status === status) : filtered
+  const filteredByAuthor = author ? filteredByStatus.filter(item => item.authorId === author) : filteredByStatus
+  return filteredByAuthor
 }
 
 const update = async (id: number, body: UpdateArticleDto) => {

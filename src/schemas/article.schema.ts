@@ -4,6 +4,7 @@ import { z } from 'zod'
 export type Article = z.infer<typeof articleSchema>
 export type CreateArticleDto = z.infer<typeof createArticleSchema>
 export type UpdateArticleDto = z.infer<typeof updateArticleSchema>
+export type FiltersArticleDto = z.infer<typeof filterSchema>
 
 const ARTICLE_STATUSES = ['draft', 'published'] as const
 export const statusSchema = z.enum(ARTICLE_STATUSES)
@@ -32,4 +33,10 @@ export const articleSchema = z.object({
     id: z.number().int().positive(),
     createdAt: z.string(),
     updatedAt: z.string(),
+})
+
+export const filterSchema = z.object({
+     author: z.coerce.number().int().positive().optional(),
+     status: statusSchema.optional(),
+     search: z.string().trim().optional(),
 })
