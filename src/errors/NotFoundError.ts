@@ -1,7 +1,7 @@
 import { AppError } from "./AppError";
 
 export class NotFoundError extends AppError {
-  constructor(resource: string) {
-    super(`${resource} не найден`, 404);
+  constructor(message: string) {
+    super(message, 404);
   }
 }

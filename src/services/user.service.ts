@@ -28,7 +28,7 @@ const assertUnique = (data: UpdateUserDto, excludeId?: number) => {
 
 const get = async (id: number) => {
   const user = users.find(t => t.id === id);
-  if (!user) throw new NotFoundError(`Пользователь ${id}`);
+  if (!user) throw new NotFoundError(`Пользователь ${id} не найден`);
   return user;
 };
 
@@ -36,7 +36,7 @@ const remove = async (id: number) => {
         const isUserExist = users.find(item => item.id === id)
 
         if(!isUserExist){
-            throw new NotFoundError(`Пользователь ${id}`)
+            throw new NotFoundError(`Пользователь ${id} не найден`)
         }
         users = users.filter(item => item.id !== id)
 };
@@ -51,7 +51,7 @@ const update = async (id: number, body: UpdateUserDto) => {
     const user = users[index]
 
     if(!user){
-        throw new NotFoundError(`Пользователь ${id}`)
+        throw new NotFoundError(`Пользователь ${id} не найден`)
     }
     assertUnique(body, id)
     const updated = { ...user, ...body };
@@ -74,7 +74,7 @@ const setAvatar = async (id: number, url: string) => {
     const user = users[index]
 
     if(!user){
-        throw new NotFoundError(`Пользователь ${id}`)
+        throw new NotFoundError(`Пользователь ${id} не найден`)
     }
 
     const updated = { ...user, avatarUrl: url };

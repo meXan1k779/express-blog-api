@@ -10,7 +10,7 @@ const detachAuthor = async (authorId: number) => {
 
 const get = async (id: number) => {
   const article = articles.find(t => t.id === id);
-  if (!article) throw new NotFoundError(`Статья ${id}`);
+  if (!article) throw new NotFoundError(`Статья ${id} не найдена`);
   return article;
 };
 
@@ -18,7 +18,7 @@ const remove = async (id: number) => {
   const isArticleExist = articles.find(item => item.id === id)
 
   if (!isArticleExist) {
-    throw new NotFoundError(`Статья ${id}`)
+    throw new NotFoundError(`Статья ${id} не найдена`)
   }
   articles = articles.filter(item => item.id !== id)
 };
@@ -33,7 +33,7 @@ const update = async (id: number, body: UpdateArticleDto) => {
   const article = articles[index]
 
   if (!article) {
-    throw new NotFoundError(`Статья ${id}`)
+    throw new NotFoundError(`Статья ${id} не найдена`)
   }
   const dateNow = new Date().toISOString()
   const updated = { ...article, ...body, updatedAt: dateNow };
