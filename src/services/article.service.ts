@@ -1,0 +1,53 @@
+import { NotFoundError } from "../errors/NotFoundError";
+import { Article, CreateArticleDto, UpdateArticleDto } from "../schemas/article.schema";
+
+let articles: Article[] = [];
+let nextId = 1;
+
+const detachAuthor = async (authorId: number) => {
+  articles = articles.map(item => item.authorId === authorId ? { ...item, authorId: null } : item)
+}
+
+const get = async (id: number) => {
+  const article = articles.find(t => t.id === id);
+  if (!article) throw new NotFoundError(`Статья ${id}`);
+  return article;
+};
+
+const remove = async (id: number) => {
+  const isArticleExist = articles.find(item => item.id === id)
+
+  if (!isArticleExist) {
+    throw new NotFoundError(`Статья ${id}`)
+  }
+  articles = articles.filter(item => item.id !== id)
+};
+
+const getAll = async () => {
+  return articles
+}
+
+const update = async (id: number, body: UpdateArticleDto) => {
+  const index = articles.findIndex(item => item.id === id);
+
+  const article = articles[index]
+
+  if (!article) {
+    throw new NotFoundError(`Статья ${id}`)
+  }
+  const dateNow = new Date().toISOString()
+  const updated = { ...article, ...body, updatedAt: dateNow };
+  articles[index] = updated
+
+  return updated
+}
+
+const create = async (body: CreateArticleDto) => {
+  const dateNow = new Date().toISOString()
+  const article = { ...body, id: nextId++, createdAt: dateNow, updatedAt: dateNow }
+  articles.push(article)
+
+  return article
+}
+
+export default { get, remove, getAll, update, create, detachAuthor }

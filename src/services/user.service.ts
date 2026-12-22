@@ -38,7 +38,6 @@ const remove = async (id: number) => {
         if(!isUserExist){
             throw new NotFoundError(`Пользователь ${id}`)
         }
-
         users = users.filter(item => item.id !== id)
 };
 
