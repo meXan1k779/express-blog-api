@@ -1,5 +1,5 @@
 import { asyncHandler } from "../middleware/asyncHandler";
-import { CreateUserDto, idParamsSchema, UpdateUserDto } from "../schemas/user.schema";
+import { CreateUserDto, UpdateUserDto } from "../schemas/user.schema";
 import service from '../services/user.service';
 import articleService from '../services/article.service';
 import { Request } from 'express';
@@ -13,7 +13,7 @@ import { removeImageFile } from "../lib/storage";
 const invalidFileFormaMessage = 'Нужен файл (jpeg, png, webp)'
 
 const getOne = asyncHandler(async (req, res) => {
-  const { id } = idParamsSchema.parse(req.params)
+  const { id } = res.locals.params
   const user = await service.get(id);
   res.json(user);
 });
@@ -29,13 +29,13 @@ const create = asyncHandler(async (req: Request<{}, unknown, CreateUserDto>, res
 })
 
 const update = asyncHandler(async (req: Request<{}, unknown, UpdateUserDto>, res) => {
-  const { id } = idParamsSchema.parse(req.params)
+  const { id } = res.locals.params
   const user = await service.update(id, req.body)
   res.json(user)
 })
 
 const remove = asyncHandler(async (req, res) => {
-  const { id } = idParamsSchema.parse(req.params)
+  const { id } = res.locals.params
   const user = await service.get(id)
   await service.remove(id)
   await articleService.detachAuthor(id)
@@ -44,7 +44,7 @@ const remove = asyncHandler(async (req, res) => {
 });
 
 const uploadAvatar = asyncHandler(async (req, res) => {
-  const { id } = idParamsSchema.parse(req.params)
+  const { id } = res.locals.params
   const user = await service.get(id)
   const oldImage = user.avatarUrl
 

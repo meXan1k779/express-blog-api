@@ -26,7 +26,3 @@ export const userSchema = z.object({
      avatarUrl: z.string().nullable(),
      id: z.number().int().positive(),
 })
-
-export const idParamsSchema = z.object({
-    id: z.coerce.number().int().positive()
-})
