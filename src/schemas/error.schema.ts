@@ -7,5 +7,4 @@ export const errorSchema = z.object({
         path: z.string(),
         message: z.string(),
     })).optional(),
-    fields: z.array(z.string()).optional()
 })

@@ -10,14 +10,19 @@ import { rateLimit } from './middleware/rateLimit';
 import { router as healthRouter } from './routes/health.routes'
 import { openapiSpec } from './docs/swagger';
 import { router as v1Router } from './routes/v1.routes'
+import { createWriteStream, mkdirSync } from 'node:fs';
+import path from 'node:path';
 
 
 const app = express();
 
+mkdirSync(config.logsDir, { recursive: true })
+const accessLogStream = createWriteStream(path.join(config.logsDir, 'access.log'), { flags: 'a' })
+
 app.use(helmet())
 
-app.use(morgan(config.isProd ? 'combined' :
-'dev'))
+app.use(morgan('dev'))
+app.use(morgan('combined', { stream: accessLogStream }))
 
 app.use(cors({
   origin: config.cors.origins,

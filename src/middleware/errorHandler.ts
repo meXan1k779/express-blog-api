@@ -5,7 +5,6 @@ import { ZodError } from "zod";
 interface HttpError extends Error {
   statusCode?: number;
   isOperational?: boolean;
-  fields?: string[];
   type?: string;
 }
 
@@ -40,6 +39,5 @@ export function errorHandler(err: HttpError, req: Request, res: Response, next: 
   res.status(status).json({
     error: isMalformedJson ? 'Invalid JSON' : isOperational ? err.message : 'Internal Server Error',
     code: status,
-    ...(err.fields && { fields: err.fields }),
   });
 }

@@ -7,6 +7,7 @@ export default {
   port: Number(process.env.PORT) || 3000,
   jsonLimit: '1mb',
   uploadsDir: process.env.UPLOADS_DIR || path.join(process.cwd(), 'uploads'),
+  logsDir: process.env.LOGS_DIR || path.join(process.cwd(), 'logs'),
   shutdownTimeoutMs: Number(process.env.SHUTDOWN_TIMEOUT_MS) || 8000,
   cors: {
     origins: (process.env.CORS_ORIGINS || 'http://localhost:5173')
