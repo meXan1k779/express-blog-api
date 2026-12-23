@@ -8,4 +8,4 @@ export const uploadImage = multer({
   fileFilter: (_req, file, cb) => {
     cb(null, ALLOWED.includes(file.mimetype));         // false = файл молча пропущен
   },
-}).single('image');
+}).single('avatar');

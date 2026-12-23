@@ -3,7 +3,7 @@ import path from 'node:path';
 import config from '../config';
 
 // URL из задачи ('/uploads/abc.webp') → удалить файл с диска
-export async function removeImageFile(url: string | undefined) {
+export async function removeImageFile(url: string | null) {
   if (!url) return;                           // картинки не было — удалять нечего
 
   const fileName = path.basename(url);        // '/uploads/abc.webp' → 'abc.webp'
