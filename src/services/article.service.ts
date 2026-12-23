@@ -27,12 +27,29 @@ const getAll = async (filters: FiltersArticleDto) => {
   const search = filters.search?.toLowerCase()
   const status = filters.status
   const author = filters.author
+  const cursor = filters.cursor
+  const limit =  filters.limit
 
 
   const filtered = search ? articles.filter(item => item.title.toLowerCase().includes(search)) : articles
   const filteredByStatus = status ? filtered.filter(item => item.status === status) : filtered
   const filteredByAuthor = author ? filteredByStatus.filter(item => item.authorId === author) : filteredByStatus
-  return filteredByAuthor
+
+  const sorted = [...filteredByAuthor].sort((a, b) => b.id - a.id)
+  const articlesWithCursor = cursor ? sorted.filter(item => item.id < cursor) : sorted
+
+  const hasNext = articlesWithCursor.slice(0, limit + 1).length > limit
+  const dataWithCursor = articlesWithCursor.slice(0, limit)
+
+  const response = {
+    data: dataWithCursor,
+    meta: {
+      hasNext,
+      nextCursor: hasNext ? dataWithCursor[dataWithCursor.length - 1]?.id : null,
+      limit,
+    }
+  }
+  return response
 }
 
 const update = async (id: number, body: UpdateArticleDto) => {

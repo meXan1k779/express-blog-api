@@ -36,7 +36,9 @@ export const articleSchema = z.object({
 })
 
 export const filterSchema = z.object({
-     author: z.coerce.number().int().positive().optional(),
-     status: statusSchema.optional(),
-     search: z.string().trim().optional(),
+    author: z.coerce.number().int().positive().optional(),
+    status: statusSchema.optional(),
+    search: z.string().trim().optional(),
+    cursor: z.coerce.number().int().positive().optional(),
+    limit: z.coerce.number().int().positive().max(100).default(10)
 })
