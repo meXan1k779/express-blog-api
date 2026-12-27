@@ -15,6 +15,7 @@ export const openapiSpec = swaggerJsdoc({
         Error: z.toJSONSchema(errorSchema, { target: 'openapi-3.0', io: 'output' }),
         HealthData: z.toJSONSchema(healthSchema, { target: 'openapi-3.0', io: 'output' }),
         User: z.toJSONSchema(userSchema, { target: 'openapi-3.0', io: 'output' }),
+        UserList: z.toJSONSchema(userSchema.array(), { target: 'openapi-3.0', io: 'output' }),
         CreateUser: z.toJSONSchema(createUserSchema, { target: 'openapi-3.0', io: 'output' }),
         UpdateUser: { ...z.toJSONSchema(updateUserSchema, { target: 'openapi-3.0', io: 'output' }), minProperties: 1 },
         Article: z.toJSONSchema(articleSchema, { target: 'openapi-3.0', io: 'output' }),
