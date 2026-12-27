@@ -7,7 +7,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node dist/server.js",
     "dev": "tsx watch src/server.ts",
-    "test:api": "newman run postman/blog-api.postman_collection.json --working-dir postman",
+    "test:api": "newman run postman/blog-api.postman_collection.json -e postman/local.postman_environment.json --working-dir postman",
     "build": "tsc"
   },
   "keywords": [],
