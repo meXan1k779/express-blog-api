@@ -42,3 +42,12 @@ export const filterSchema = z.object({
     cursor: z.coerce.number().int().positive().optional(),
     limit: z.coerce.number().int().positive().max(100).default(10)
 })
+
+export const articleListSchema = z.object({
+    data: articleSchema.array(),
+    meta: z.object({
+        hasNext: z.boolean(),
+        nextCursor: z.number().int().positive().nullable(),
+        limit:  z.number().int().positive(),
+    }),
+})
